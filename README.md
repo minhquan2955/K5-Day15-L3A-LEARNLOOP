@@ -1,11 +1,42 @@
 > Đây là khung repo nộp bài. Điền mọi chỗ `____`, giữ nguyên tên các mục. **Mục 0 xoá đi sau khi tạo repo xong.**
 > Giờ, mốc, luật, rubric: xem `README.md`, `02-guide.md`, `03-rubric.md` trong repo đề (bộ đề BTC phát).
 
-# LEARNLOOP — Tìm điểm và lên lộ trình Hà Nội cho người lần đầu đến (Track C)
+# Hẹn Hà Nội — Tìm điểm và lên lộ trình Hà Nội cho người lần đầu đến
+
+*Sản phẩm của đội **LEARNLOOP** · Track C (Du lịch)*
 
 **Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
 
 *Lát cắt = phần nhỏ nhất làm xong được trong hackathon: một người dùng · một việc · một quyết định AI · một kết quả.*
+
+---
+
+## Giới thiệu Hẹn Hà Nội
+
+**Hẹn Hà Nội** là ứng dụng du lịch dùng AI giúp người lần đầu đến Hà Nội chọn nơi nên đi và sắp lộ trình từng ngày. Người dùng chỉ cần nói số ngày, số người, sở thích và ngân sách; ứng dụng trả về lộ trình có giờ đến, số phút di chuyển, tiền vé và lý do chọn từng điểm.
+
+**Dành cho ai:** người 20–30 tuổi lần đầu đến Hà Nội, đi tự túc 2–3 ngày, một mình hoặc cùng 1–4 bạn.
+
+**Vấn đề:** hiện nay họ đọc review, xem video rồi tự ghép lịch; bản đồ chỉ chỉ đường từng cặp điểm, còn chatbot chung hay sai giờ mở cửa. Khảo sát 14 người cho thấy trong 11 người đã đi trong 12 tháng qua, 9 người gặp trục trặc về lộ trình, 9 người chưa chốt được lịch từng ngày và 6 người mất từ 1 giờ trở lên để chuẩn bị (`evidence/summary.md`).
+
+### Ứng dụng làm được gì
+
+- Hiểu sở thích nói tự nhiên, ví dụ "thích di tích với ăn uống" hay "có bé nhỏ, đừng đi bộ nhiều".
+- Chọn điểm vừa với số ngày, chia theo ngày và kèm một câu lý do cho mỗi điểm.
+- **Số liệu do code tính và kiểm, không để mô hình tự ghi:** giờ mở cửa, thời gian di chuyển, tiền vé và ngân sách. Lộ trình có vi phạm thì được sửa tối đa 2 vòng; vẫn không xếp được thì ứng dụng nói rõ và gợi ý cách nới (bỏ điểm nào, thêm ngày, tăng ngân sách).
+- Nút **Chỉ đường** mở Google Maps; hiện dự báo thời tiết khi người dùng nói ngày đi; có chế độ "đi lại ít nhất" khi người dùng nêu chỗ ở.
+- Lưu chuyến và đánh dấu **Đã xong** cho từng điểm (khi chạy kèm PostgreSQL; người dùng ẩn danh và chỉ thu dữ liệu khi đồng ý).
+- Giới hạn có chủ đích: chỉ Hà Nội, không đặt vé, đặt phòng hay thanh toán, không khẳng định độ đông và không gợi ý quán ăn cụ thể.
+
+### Kết quả
+
+- **24/24** câu đạt trên bộ 24 câu thử của nhóm ở lượt đánh giá cuối (tăng từ 17/24 ở lượt đầu); chi tiết ở `eval/report.md`.
+- Chi phí khoảng **$0,0083 (≈ 211 ₫) cho mỗi lộ trình thành công** (mô phỏng 50 phiên, model `gemini-2.5-flash`); chi tiết ở `cost/cost-estimate.md`.
+- Dữ liệu điểm tham quan là **dữ liệu dựng** gồm 14 điểm Hà Nội (`data/DATA_CARD.md`); giờ mở cửa và giá vé cần kiểm lại trước khi đi.
+
+### Công nghệ
+
+Flutter Web (giao diện ưu tiên điện thoại) · FastAPI · Gemini API · PostgreSQL + pgvector · Docker. Cách chạy xem các mục "Chạy trong 3 phút" và "Chạy web bằng Docker" bên dưới.
 
 ---
 
